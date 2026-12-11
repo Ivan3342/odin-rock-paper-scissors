@@ -80,8 +80,25 @@ function playRound(humanChoice) {
         <p>Computer's choice: ${computerChoice}</p>
         <p>${result}</p>
         <p>${score}</p>
-
     `
+
+    if (humanScore >= 5) {
+        formattedOutput = `
+            <p>${score}</p>
+            <h2>Human is the winner of this game! Congratulations!</h2>
+        `
+        humanScore = 0
+        computerScore = 0
+    }
+    else if (computerScore >= 5) {
+        formattedOutput = `
+            <p>${score}</p>
+            <h2>Computer is the winner of this game! Congratulations!</h2>
+        `
+        humanScore = 0
+        computerScore = 0
+    }
+    
     resultDisplay.innerHTML = formattedOutput
 }
 
