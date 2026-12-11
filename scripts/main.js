@@ -1,7 +1,21 @@
+const rockButton = document.querySelector('#rock-button');
+const paperButton = document.querySelector('#paper-button');
+const scissorsButton = document.querySelector('#scissors-button');
+
 const computerChoices = ['rock', 'paper', 'scissors'];
 
 let humanScore = 0;
 let computerScore = 0;
+
+rockButton.addEventListener('click', (e) => {
+    playRound('rock')
+})
+paperButton.addEventListener('click', (e) => {
+    playRound('paper')
+})
+scissorsButton.addEventListener('click', (e) => {
+    playRound('scissors')
+})
 
 
 function getComputerChoice() {
@@ -25,9 +39,9 @@ function getHumanChoice() {
     }
 }
 
-function playRound() {
+function playRound(humanChoice) {
     const computerChoice = getComputerChoice();
-    const humanChoice = getHumanChoice();
+    //const humanChoice = getHumanChoice();
 
     console.log(`Computer picked: ${computerChoice}`);
 
@@ -83,4 +97,4 @@ function playGame() {
     }
 }
 
-playGame();
+//playGame();
