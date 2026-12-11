@@ -1,6 +1,7 @@
 const rockButton = document.querySelector('#rock-button');
 const paperButton = document.querySelector('#paper-button');
 const scissorsButton = document.querySelector('#scissors-button');
+const resultDisplay = document.querySelector('#result-display')
 
 const computerChoices = ['rock', 'paper', 'scissors'];
 
@@ -39,45 +40,49 @@ function getHumanChoice() {
     }
 }
 
-function playRound(humanChoice) {
-    const computerChoice = getComputerChoice();
-    //const humanChoice = getHumanChoice();
-
-    console.log(`Computer picked: ${computerChoice}`);
+function gameLogic(humanChoice, computerChoice) {
 
     if(humanChoice == computerChoice) {
-        console.log("Draw!");
+        return['Draw!', `Current score:\nHuman: ${humanScore}\nComputer: ${computerScore}`];
     }
     else if (humanChoice === 'rock' && computerChoice === 'scissors') {
         humanScore += 1;
-        console.log('Human wins!');
-        console.log(`Current score:\nHuman: ${humanScore}\nComputer: ${computerScore}`);
+        return['Human wins!', `Current score:\nHuman: ${humanScore}\nComputer: ${computerScore}`];
     }
     else if (humanChoice === 'paper' && computerChoice === 'rock') {
         humanScore += 1;
-        console.log('Human wins!');
-        console.log(`Current score:\nHuman: ${humanScore}\nComputer: ${computerScore}`);
+        return['Human wins!', `Current score:\nHuman: ${humanScore}\nComputer: ${computerScore}`];
     }
     else if (humanChoice === 'scissors' && computerChoice === 'paper') {
         humanScore += 1;
-        console.log('Human wins!');
-        console.log(`Current score:\nHuman: ${humanScore}\nComputer: ${computerScore}`);
+        return['Human wins!', `Current score:\nHuman: ${humanScore}\nComputer: ${computerScore}`];
     }
     else if (computerChoice === 'rock' && humanChoice === 'scissors') {
         computerScore += 1;
-        console.log('Computer wins!');
-        console.log(`Current score:\nHuman: ${humanScore}\nComputer: ${computerScore}`);
+        return['Computer wins!', `Current score:\nHuman: ${humanScore}\nComputer: ${computerScore}`];
     }
     else if (computerChoice === 'paper' && humanChoice === 'rock') {
         computerScore += 1;
-        console.log('Computer wins!');
-        console.log(`Current score:\nHuman: ${humanScore}\nComputer: ${computerScore}`);
+        return['Computer wins!', `Current score:\nHuman: ${humanScore}\nComputer: ${computerScore}`];
     }
     else if (computerChoice === 'scissors' && humanChoice === 'paper') {
         computerScore += 1;
-        console.log('Computer wins!');
-        console.log(`Current score:\nHuman: ${humanScore}\nComputer: ${computerScore}`);
+        return['Computer wins!', `Current score:\nHuman: ${humanScore}\nComputer: ${computerScore}`];
     }
+
+}
+
+function playRound(humanChoice) {
+    const computerChoice = getComputerChoice();
+
+    const [result, score] = gameLogic(humanChoice, computerChoice);
+    let formattedOutput = `
+        <p>Computer's choice: ${computerChoice}</p>
+        <p>${result}</p>
+        <p>${score}</p>
+
+    `
+    resultDisplay.innerHTML = formattedOutput
 }
 
 function playGame() {
