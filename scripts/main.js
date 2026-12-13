@@ -77,8 +77,8 @@ function playRound(humanChoice) {
 
     const [result, score] = gameLogic(humanChoice, computerChoice);
     let formattedOutput = `
-        <p>Computer's choice: ${computerChoice}</p>
-        <p>${result}</p>
+        <p>Computer's choice: <i>${computerChoice}</i></p>
+        <p><strong>${result}</strong></p>
         <p>${score}</p>
     `
 
@@ -86,6 +86,7 @@ function playRound(humanChoice) {
         formattedOutput = `
             <p>${score}</p>
             <h2>Human is the winner of this game! Congratulations!</h2>
+            <p>pick one to start a new game &UpArrow;</p>
         `
         humanScore = 0
         computerScore = 0
@@ -94,6 +95,7 @@ function playRound(humanChoice) {
         formattedOutput = `
             <p>${score}</p>
             <h2>Computer is the winner of this game! Congratulations!</h2>
+            <p>pick one to start a new game &UpArrow;</p>
         `
         humanScore = 0
         computerScore = 0
@@ -101,7 +103,7 @@ function playRound(humanChoice) {
     
     resultDisplay.innerHTML = formattedOutput
 }
-
+/*
 function playGame() {
     for(let i = 0; i < 5; i++) {
         playRound();
@@ -118,5 +120,6 @@ function playGame() {
         console.log('It\'s a DRAW!!!');
     }
 }
+*/
 
 //playGame();
