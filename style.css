@@ -57,3 +57,12 @@ html {
     padding: 1rem;
 
 }
+
+#result-display {
+    width: 28vw;
+    font-size: 1.25rem;
+    text-align: center;
+    line-height: 2.4rem;
+    transition: 0.3s ease-in-out;
+    /*I plan to add a cool animation later on here, so on each refresh this kinda "jumps"*/
+}
